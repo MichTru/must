@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="article wrap">
+  <header class="page-head page-head--article"><h1 class="h1">Note legali</h1></header>
+  <div class="prose">
+    <h2>Dati dell'attività</h2>
+    <p>{{ site.legal_name }}<br>P. IVA {{ site.vat }}<br>[SEDE LEGALE]<br>Autorizzazione ADM alla vendita di prodotti liquidi da inalazione: {{ site.adm_authorization }}</p>
+    <h2>Prenotazione con ritiro in negozio</h2>
+    <p>Il sito non vende a distanza. La lista di ritiro è una richiesta di disponibilità: il contratto si conclude in negozio, al momento del ritiro e del pagamento. La prenotazione non è vincolante e non prevede pagamenti online.</p>
+    <p>Sul sito compaiono solo liquidi, aromi e basi senza nicotina. I prodotti con nicotina e i dispositivi si vendono solo in negozio.</p>
+    <h2>Minori</h2>
+    <p>La vendita è riservata ai maggiorenni. Al ritiro può essere richiesto un documento d'identità.</p>
+    <h2>Contenuti</h2>
+    <p>I contenuti del sito hanno carattere informativo e non promozionale.</p>
+  </div>
+</article>
+{% endblock %}

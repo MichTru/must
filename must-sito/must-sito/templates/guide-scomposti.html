@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="article wrap">
+  <header class="page-head page-head--article">
+    <h1 class="h1">{{ guide_title }}</h1>
+    <p class="lead">Uno scomposto è un aroma già diluito in parte, venduto in un flacone più grande del suo contenuto. Lo completi tu con base neutra, e con nicotina se la usi.</p>
+  </header>
+
+  <div class="prose">
+    <h2 id="cosa">Cos'è un liquido scomposto</h2>
+    <p>Sull'etichetta trovi due numeri, per esempio <strong>20 ml in 60</strong>: il flacone contiene 20 ml di aroma e ha spazio per arrivare a 60 ml. I 40 ml mancanti si riempiono con base neutra.</p>
+    <p>Rispetto a un liquido pronto da 10 ml costa meno a parità di quantità e ti permette di scegliere la base e il dosaggio di nicotina.</p>
+
+    <h2 id="come">Come si prepara</h2>
+    <ol>
+      <li>Calcola quanta base ti serve con il calcolatore qui sotto.</li>
+      <li>Versa la base nel flacone dell'aroma, e la nicotina se la usi.</li>
+      <li>Chiudi e agita bene per un minuto.</li>
+      <li>Lascia riposare al buio: alcuni gusti sono pronti subito, i tabaccosi e i cremosi migliorano dopo qualche giorno.</li>
+    </ol>
+
+    <h2 id="base">Quale base scegliere</h2>
+    <p>Per il tiro di guancia usa una base più fluida, per esempio 50/50 tra glicole propilenico (PG) e glicerina vegetale (VG). Per il tiro di polmone una base più densa, come 30/70.</p>
+  </div>
+
+  <section class="calc" aria-labelledby="calc-title" data-calc>
+    <h2 id="calc-title" class="h3">Calcolatore per scomposti</h2>
+    <div class="calc__grid">
+      <div class="field">
+        <label for="c-tot">Capacità del flacone</label>
+        <div class="field__unit"><input id="c-tot" type="number" inputmode="decimal" min="10" max="1000" step="1" value="60" data-calc-tot><span>ml</span></div>
+      </div>
+      <div class="field">
+        <label for="c-aroma">Aroma contenuto</label>
+        <div class="field__unit"><input id="c-aroma" type="number" inputmode="decimal" min="1" max="500" step="1" value="20" data-calc-aroma><span>ml</span></div>
+      </div>
+      <div class="field">
+        <label for="c-nic">Nicotina desiderata</label>
+        <div class="field__unit"><input id="c-nic" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="0" data-calc-nic><span>mg/ml</span></div>
+      </div>
+      <div class="field">
+        <label for="c-shot">Concentrazione della nicotina</label>
+        <div class="field__unit"><input id="c-shot" type="number" inputmode="decimal" min="1" max="20" step="1" value="20" data-calc-shot><span>mg/ml</span></div>
+      </div>
+    </div>
+    <output class="calc__out" for="c-tot c-aroma c-nic c-shot" data-calc-out aria-live="polite">
+      Aggiungi 40 ml di base neutra.
+    </output>
+    <p class="calc__note">In Italia la nicotina si vende solo in negozio. Maneggiala con cura e tienila lontana da bambini e animali.</p>
+  </section>
+
+  <aside class="article__cta">
+    <h2 class="h3">Ti servono base o aromi?</h2>
+    <p>Prenotali dal sito e ritirali nel negozio più comodo.</p>
+    <a class="btn btn--ink" href="{{ url('/liquidi-senza-nicotina/aromi-e-basi/') }}">Aromi e basi</a>
+  </aside>
+</article>
+{% endblock %}

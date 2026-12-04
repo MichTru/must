@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "macros.html" import status, store_row %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="smoke" data-smoke aria-hidden="true"></canvas>
+  <div class="wrap hero__in">
+    <h1 id="hero-title" class="hero__title">Sigarette elettroniche a Ravenna e Lugo</h1>
+    <p class="hero__lead">Tre negozi, liquidi senza nicotina da prenotare e ritirare, assistenza su ogni dispositivo.</p>
+    <ul class="hero__stores">
+      {% for s in stores %}
+      <li>
+        <a href="{{ url(s.url) }}">
+          <span class="hero__store-name">{{ s.city }}, {{ s.street }}</span>
+          {{ status(s) }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="hero__actions">
+      <button class="btn btn--ember" type="button" data-locate>Trova il negozio più vicino</button>
+      <a class="btn btn--ghost" href="{{ url('/liquidi-senza-nicotina/') }}">Liquidi senza nicotina</a>
+    </div>
+    <p class="hero__locate-msg" data-locate-msg role="status"></p>
+  </div>
+</section>
+
+<section class="section wrap" id="negozi" aria-labelledby="negozi-title">
+  <div class="section__head">
+    <h2 id="negozi-title" class="h2">I negozi</h2>
+    <p class="section__aside">Stesso numero per tutti: <a href="tel:{{ site.phone }}">{{ site.phone_display }}</a></p>
+  </div>
+  <div class="store-list" data-store-list>
+    {% for s in stores %}{{ store_row(s) }}{% endfor %}
+  </div>
+</section>
+
+<section class="section section--smoke" aria-labelledby="ritiro-title">
+  <div class="wrap">
+    <h2 id="ritiro-title" class="h2">Prenota online, ritira in negozio</h2>
+    <ol class="steps">
+      <li><h3>Scegli i liquidi</h3><p>Dal catalogo dei liquidi senza nicotina, aromi e basi.</p></li>
+      <li><h3>Indica il negozio</h3><p>Ravenna Via Faentina, Ravenna Via Ravegnana o Lugo.</p></li>
+      <li><h3>Ritira e paghi</h3><p>Ti confermiamo quando è pronto. Paghi al banco, senza anticipi.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="liquidi-title">
+  <div class="section__head">
+    <h2 id="liquidi-title" class="h2">Liquidi senza nicotina</h2>
+    <a class="link-strong" href="{{ url('/liquidi-senza-nicotina/') }}">Tutto il catalogo</a>
+  </div>
+  <ul class="families">
+    {% for f in families %}
+    <li>
+      <a href="{{ url(f.url) }}">
+        <span class="families__name">{{ f.name }}</span>
+        <span class="families__lead">{{ f.lead }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section section--ink" aria-labelledby="servizi-title">
+  <div class="wrap split">
+    <h2 id="servizi-title" class="h2">In negozio</h2>
+    <div class="stack">
+      <dl class="services">
+        <div><dt>Assistenza e riparazioni</dt><dd>Diagnosi e riparazione del dispositivo, anche se l'hai comprato altrove.</dd></div>
+        <div><dt>Ricambi e resistenze</dt><dd>Pod, resistenze e accessori per i modelli più diffusi.</dd></div>
+        <div><dt>Ritiro del vecchio dispositivo</dt><dd>Quando ne compri uno nuovo dello stesso tipo, il vecchio lo smaltiamo noi.</dd></div>
+      </dl>
+      <a class="btn btn--ghost" href="{{ url('/servizi/') }}">Tutti i servizi</a>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap split" aria-labelledby="guida-title">
+  <div class="stack">
+    <h2 id="guida-title" class="h2">Prima volta?</h2>
+    <p class="lead">Guancia o polmone, pod o box, che resistenza scegliere: le basi spiegate semplici, prima di passare in negozio.</p>
+    <a class="btn btn--ink" href="{{ url('/guida/prima-sigaretta-elettronica/') }}">Leggi la guida</a>
+  </div>
+  <div class="stack stack--tight">
+    <h2 class="h3">Domande frequenti</h2>
+    <div class="faq">
+      {% for f in faq_home %}
+      <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+      {% endfor %}
+    </div>
+    <a class="link-strong" href="{{ url('/domande-frequenti/') }}">Tutte le domande</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url('/static/js/smoke.js') }}" defer></script>{% endblock %}

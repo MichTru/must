@@ -1,0 +1,186 @@
+{
+  "_note": "Catalogo di esempio per il prototipo: nomi generici, nessun marchio, nessun prezzo. Va sostituito con l'export reale del gestionale di MUST.",
+  "families": [
+    {
+      "slug": "tabaccosi",
+      "name": "Tabaccosi",
+      "title": "Liquidi tabaccosi senza nicotina",
+      "lead": "Note secche, tostate o aromatiche, dai blend chiari ai più scuri.",
+      "body": "I tabaccosi sono i gusti più vicini a quelli che si conoscono già. In negozio li trovi divisi per intensità, dai chiari tipo Virginia ai blend scuri con note di cuoio, frutta secca o liquore.",
+      "tips": [
+        "Se arrivi dalle sigarette tradizionali, parti da un tabacco chiaro: è il più simile e il meno invadente.",
+        "I blend scuri danno il meglio con un tiro di guancia e resistenze sopra 1 ohm.",
+        "Gli scomposti tabaccosi migliorano dopo qualche giorno di riposo: agita la boccetta e lasciala al buio."
+      ]
+    },
+    {
+      "slug": "fruttati",
+      "name": "Fruttati",
+      "title": "Liquidi fruttati senza nicotina",
+      "lead": "Frutta singola, mix e frutti esotici, con o senza nota fresca.",
+      "body": "Dai gusti di un solo frutto ai mix più elaborati. Molti fruttati esistono anche in versione ice: se non ami il fresco, chiedi la variante senza.",
+      "tips": [
+        "Le versioni ice hanno un effetto fresco marcato: se non ti piace, chiedi la variante senza.",
+        "I fruttati si consumano più in fretta degli altri gusti sulla resistenza: tienine una di ricambio.",
+        "Per alternare senza stancarti, abbina un fruttato a un gusto secco come un tabaccoso."
+      ]
+    },
+    {
+      "slug": "cremosi",
+      "name": "Cremosi",
+      "title": "Liquidi cremosi senza nicotina",
+      "lead": "Creme, dolci, pasticceria e note di caffè.",
+      "body": "I cremosi sono corposi e avvolgenti: crema, biscotto, caramello, nocciola. Su alcuni dispositivi rendono meglio con resistenze dedicate, in negozio ti diciamo quali.",
+      "tips": [
+        "I cremosi sono densi: con i pod piccoli conviene un rapporto PG/VG più fluido.",
+        "Sporcano la resistenza più dei fruttati, quindi cambiala appena il gusto si spegne.",
+        "Rendono meglio con una potenza moderata: troppo calore copre le note di crema."
+      ]
+    },
+    {
+      "slug": "freschi",
+      "name": "Freschi",
+      "title": "Liquidi freschi e mentolati senza nicotina",
+      "lead": "Menta, ghiaccio, liquirizia e balsamici.",
+      "body": "Dalla menta piperita alla liquirizia, fino ai balsamici. L'effetto fresco varia molto da un liquido all'altro: se è la prima volta, parti da uno leggero.",
+      "tips": [
+        "L'effetto fresco cambia molto tra un liquido e l'altro: se è la prima volta, parti da uno leggero.",
+        "La liquirizia pura è meno fredda della menta e piace anche a chi non ama i mentolati.",
+        "Un fresco aiuta a ripulire il palato tra un gusto dolce e l'altro."
+      ]
+    },
+    {
+      "slug": "aromi-e-basi",
+      "name": "Aromi e basi",
+      "title": "Aromi e basi neutre senza nicotina",
+      "lead": "Per chi prepara il proprio liquido.",
+      "body": "Aromi concentrati e basi neutre senza nicotina per comporre il liquido da sé. La nicotina, venduta separatamente, si acquista solo in negozio.",
+      "tips": [
+        "Rispetta la diluizione indicata sull'etichetta dell'aroma, di solito tra il 10 e il 20%.",
+        "Scegli la base in base al tiro: più PG per la guancia, più VG per il polmone.",
+        "Dopo la miscelazione lascia riposare il liquido qualche giorno al buio prima di usarlo."
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "tb-virginia",
+      "name": "Virginia chiaro",
+      "family": "tabaccosi",
+      "format": "Pronto 10 ml",
+      "notes": "Tabacco biondo, secco e leggero"
+    },
+    {
+      "id": "tb-burley",
+      "name": "Burley tostato",
+      "family": "tabaccosi",
+      "format": "Pronto 10 ml",
+      "notes": "Tabacco scuro, note tostate"
+    },
+    {
+      "id": "tb-nocciola",
+      "name": "Blend nocciola",
+      "family": "tabaccosi",
+      "format": "Scomposto 20 ml in 60",
+      "notes": "Tabacco morbido e nocciola"
+    },
+    {
+      "id": "tb-cuoio",
+      "name": "Blend scuro",
+      "family": "tabaccosi",
+      "format": "Scomposto 20 ml in 60",
+      "notes": "Tabacco intenso, note di cuoio"
+    },
+    {
+      "id": "fr-fragola",
+      "name": "Fragola",
+      "family": "fruttati",
+      "format": "Pronto 10 ml",
+      "notes": "Fragola matura"
+    },
+    {
+      "id": "fr-mango",
+      "name": "Mango e passion fruit",
+      "family": "fruttati",
+      "format": "Scomposto 20 ml in 60",
+      "notes": "Esotico, dolce"
+    },
+    {
+      "id": "fr-anguria",
+      "name": "Anguria ice",
+      "family": "fruttati",
+      "format": "Pronto 10 ml",
+      "notes": "Anguria con nota fresca"
+    },
+    {
+      "id": "fr-frutti-bosco",
+      "name": "Frutti di bosco",
+      "family": "fruttati",
+      "format": "Scomposto 20 ml in 60",
+      "notes": "Mirtillo, lampone, mora"
+    },
+    {
+      "id": "cr-custard",
+      "name": "Crema pasticcera",
+      "family": "cremosi",
+      "format": "Scomposto 20 ml in 60",
+      "notes": "Crema alla vaniglia"
+    },
+    {
+      "id": "cr-biscotto",
+      "name": "Biscotto e caramello",
+      "family": "cremosi",
+      "format": "Scomposto 20 ml in 60",
+      "notes": "Biscotto, caramello salato"
+    },
+    {
+      "id": "cr-caffe",
+      "name": "Caffè cremoso",
+      "family": "cremosi",
+      "format": "Pronto 10 ml",
+      "notes": "Espresso e crema di latte"
+    },
+    {
+      "id": "fs-menta",
+      "name": "Menta piperita",
+      "family": "freschi",
+      "format": "Pronto 10 ml",
+      "notes": "Menta intensa"
+    },
+    {
+      "id": "fs-liquirizia",
+      "name": "Liquirizia",
+      "family": "freschi",
+      "format": "Pronto 10 ml",
+      "notes": "Liquirizia pura, leggermente fresca"
+    },
+    {
+      "id": "fs-polar",
+      "name": "Ghiaccio e limone",
+      "family": "freschi",
+      "format": "Scomposto 20 ml in 60",
+      "notes": "Limone con effetto ghiaccio"
+    },
+    {
+      "id": "ab-base-50",
+      "name": "Base neutra 50/50",
+      "family": "aromi-e-basi",
+      "format": "Base 100 ml",
+      "notes": "PG/VG 50/50, senza nicotina"
+    },
+    {
+      "id": "ab-base-30",
+      "name": "Base neutra 30/70",
+      "family": "aromi-e-basi",
+      "format": "Base 100 ml",
+      "notes": "PG/VG 30/70, senza nicotina"
+    },
+    {
+      "id": "ab-aroma-tabacco",
+      "name": "Aroma tabacco classico",
+      "family": "aromi-e-basi",
+      "format": "Aroma 10 ml",
+      "notes": "Da diluire in base neutra"
+    }
+  ]
+}

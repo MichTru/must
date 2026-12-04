@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-head wrap">
+  <h1 class="h1">Assistenza e riparazione di sigarette elettroniche</h1>
+  <p class="lead">In tutti i negozi MUST di Ravenna e Lugo, anche per dispositivi acquistati altrove.</p>
+</header>
+<section class="section section--tight wrap">
+  <dl class="services services--page">
+    <div><dt>Diagnosi e riparazione</dt><dd>Controlliamo il dispositivo davanti a te: contatti, batteria, atomizzatore. Ti diciamo se conviene ripararlo o sostituire un componente.</dd></div>
+    <div><dt>Ricambi e resistenze</dt><dd>Pod, resistenze, vetrini, guarnizioni e cavi per i modelli più diffusi. Se un ricambio non c'è, lo ordiniamo.</dd></div>
+    <div><dt>Consulenza su dispositivi e liquidi</dt><dd>Ti aiutiamo a scegliere tiro, dispositivo, resistenza e liquido in base a come svapi.</dd></div>
+    <div><dt>Ritiro delle prenotazioni</dt><dd>Liquidi senza nicotina, aromi e basi prenotati dal sito, pronti al banco del negozio che hai scelto.</dd></div>
+    <div><dt>Ritiro del vecchio dispositivo</dt><dd>Se compri un dispositivo nuovo dello stesso tipo, ritiriamo gratis quello vecchio e lo avviamo allo smaltimento come rifiuto elettronico.</dd></div>
+  </dl>
+  <div class="cta-band">
+    <p>Porta il dispositivo nel negozio più vicino o chiama prima per sapere se il ricambio è disponibile.</p>
+    <div class="cta-band__actions">
+      <a class="btn btn--ink" href="{{ url('/negozi/') }}">Trova il negozio</a>
+      <a class="btn btn--line" href="tel:{{ site.phone }}">Chiama {{ site.phone_display }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

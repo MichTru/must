@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "macros.html" import status %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+<section class="hero hero--store" aria-labelledby="store-title">
+  <canvas class="smoke" data-smoke data-smoke-soft aria-hidden="true"></canvas>
+  <div class="wrap hero__in">
+    <h1 id="store-title" class="hero__title hero__title--store">Sigarette elettroniche a {{ store.city }}, {{ store.street }}</h1>
+    <address class="hero__lead">{{ store.street }}, {{ store.postal_code }} {{ store.city }} ({{ store.province }})</address>
+    <div class="hero__status">{{ status(store) }}</div>
+    <div class="hero__actions">
+      <a class="btn btn--ember" href="{{ store.maps_dir }}" rel="noopener" target="_blank">Indicazioni stradali</a>
+      <a class="btn btn--ghost" href="tel:{{ store.phone }}">Chiama {{ store.phone_display }}</a>
+      {% if store.whatsapp %}<a class="btn btn--ghost" href="https://wa.me/{{ store.whatsapp }}" rel="noopener" target="_blank">WhatsApp</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section wrap store-info">
+  <div class="store-info__col">
+    <p class="store-intro">MUST {{ store.city }} {{ store.street }} è uno dei tre negozi MUST di sigarette elettroniche tra Ravenna e Lugo. Qui trovi dispositivi, ricambi e liquidi con e senza nicotina, assistenza al banco e il ritiro dei liquidi senza nicotina prenotati dal sito.</p>
+    <h2 class="h3">Orari</h2>
+    <table class="hours" data-hours-table>
+      <caption class="sr-only">Orari di apertura di MUST {{ store.city }}, {{ store.street }}</caption>
+      <tbody>
+        {% for r in store.hours_rows %}
+        <tr data-day="{{ r.key }}"><th scope="row">{{ r.label }}</th><td>{{ r.text }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <h2 class="h3">Contatti</h2>
+    <ul class="contact-list">
+      <li><a href="tel:{{ store.phone }}">{{ store.phone_display }}</a></li>
+      <li><a href="mailto:{{ store.email }}">{{ store.email }}</a></li>
+    </ul>
+  </div>
+  <div class="store-info__col store-info__col--wide">
+    <div class="map-facade" data-map-facade data-src="{{ store.maps_embed }}">
+      <svg class="map-facade__pin" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <p>{{ store.street }}, {{ store.city }}</p>
+      <button class="btn btn--ink btn--sm" type="button" data-map-load>Mostra la mappa</button>
+      <p class="map-facade__note">La mappa è fornita da Google e si carica solo se la apri.</p>
+    </div>
+    {% if store.photos %}
+    <div class="store-photos">
+      {% for ph in store.photos %}<img src="{{ url(ph.src) }}" alt="{{ ph.alt }}" width="{{ ph.w }}" height="{{ ph.h }}" loading="lazy">{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--smoke">
+  <div class="wrap split">
+    <h2 class="h2">In questo negozio</h2>
+    <div class="stack">
+    <dl class="services">
+      <div><dt>Ritiro delle prenotazioni</dt><dd>I liquidi senza nicotina prenotati dal sito ti aspettano qui.</dd></div>
+      <div><dt>Assistenza e riparazioni</dt><dd>Controllo e riparazione del dispositivo, anche se acquistato altrove.</dd></div>
+      <div><dt>Nicotina e dispositivi</dt><dd>Disponibili solo al banco, con consulenza sulla scelta.</dd></div>
+    </dl>
+    <p class="family-links">Da prenotare per il ritiro qui:
+      {% for f in families %}<a href="{{ url(f.url) }}">{{ f.name | lower }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
+    </p>
+    <a class="btn btn--ink" href="{{ url('/liquidi-senza-nicotina/') }}">Prenota i liquidi</a>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap split" aria-labelledby="faq-store-title">
+  <h2 id="faq-store-title" class="h2">Domande su questo negozio</h2>
+  <div class="faq">
+    {% for f in store.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+  </div>
+</section>
+
+<section class="section section--tight wrap" aria-labelledby="altri-title">
+  <h2 id="altri-title" class="h2">Gli altri negozi MUST</h2>
+  <ul class="others">
+    {% for o in others %}
+    <li><a href="{{ url(o.url) }}"><span class="others__name">{{ o.city }}, {{ o.street }}</span>{{ status(o) }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url('/static/js/smoke.js') }}" defer></script>{% endblock %}

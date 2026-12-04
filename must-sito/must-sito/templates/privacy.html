@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="article wrap">
+  <header class="page-head page-head--article"><h1 class="h1">Informativa privacy</h1></header>
+  <div class="prose">
+    <p class="draft">Bozza da far verificare al consulente privacy di MUST. I campi tra parentesi quadre vanno completati.</p>
+    <h2>Titolare del trattamento</h2>
+    <p>{{ site.legal_name }}, P. IVA {{ site.vat }}, [SEDE LEGALE]. Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    <h2>Quali dati raccoglie il sito</h2>
+    <p>Il sito non ha account, moduli che salvano dati o strumenti di profilazione. La lista di ritiro resta nel tuo browser. Quando invii una prenotazione, il sito prepara un messaggio che parte dalla tua app di posta o da WhatsApp: riceviamo solo quello che decidi di inviarci (nome e prodotti richiesti).</p>
+    <h2>Finalità e base giuridica</h2>
+    <p>Usiamo i dati della richiesta solo per preparare la prenotazione e risponderti (art. 6, par. 1, lett. b, GDPR: misure precontrattuali richieste da te).</p>
+    <h2>Conservazione</h2>
+    <p>[TEMPI DI CONSERVAZIONE DELLE EMAIL E DEI MESSAGGI DI PRENOTAZIONE]</p>
+    <h2>Servizi di terze parti</h2>
+    <p>La mappa nelle pagine dei negozi è fornita da Google e si carica solo se scegli di aprirla. Da quel momento si applica l'<a href="https://policies.google.com/privacy" rel="noopener" target="_blank">informativa di Google</a>.</p>
+    <p>Il sito è ospitato da [FORNITORE HOSTING], che tratta i log tecnici di accesso per garantire il funzionamento del servizio.</p>
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione e opposizione scrivendo a <a href="mailto:{{ site.email }}">{{ site.email }}</a>, e proporre reclamo al Garante per la protezione dei dati personali.</p>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="article wrap">
+  <header class="page-head page-head--article">
+    <h1 class="h1">{{ guide_title }}</h1>
+    <p class="lead">Le parole che senti al banco, spiegate in breve. Per la scelta vera ti aiutiamo in negozio, con il dispositivo in mano.</p>
+  </header>
+
+  <nav class="toc" aria-label="In questa guida">
+    <ul>
+      <li><a href="#tiro">Guancia o polmone</a></li>
+      <li><a href="#dispositivi">Pod e box</a></li>
+      <li><a href="#resistenze">Resistenze e ohm</a></li>
+      <li><a href="#liquidi">Liquidi: PG, VG e nicotina</a></li>
+      <li><a href="#cura">Manutenzione e batterie</a></li>
+    </ul>
+  </nav>
+
+  <div class="prose">
+    <h2 id="tiro">Guancia o polmone</h2>
+    <p>Il <strong>tiro di guancia</strong> (MTL, mouth to lung) porta il vapore prima in bocca e poi nei polmoni, come si fa con una sigaretta tradizionale. È stretto, con poco vapore.</p>
+    <p>Il <strong>tiro di polmone</strong> (DL, direct lung) è più aperto: il vapore va direttamente nei polmoni ed è molto più abbondante. Richiede liquidi e resistenze diversi.</p>
+    <p>Capire quale preferisci è la prima cosa che ti chiediamo in negozio, perché da qui dipende tutto il resto.</p>
+
+    <h2 id="dispositivi">Pod e box</h2>
+    <p>I <strong>pod</strong> sono compatti: batteria integrata e una piccola cartuccia (il pod) che contiene liquido e resistenza. Si ricaricano via USB e sono semplici da usare.</p>
+    <p>Le <strong>box</strong> sono più grandi: batteria più capiente, potenza regolabile e un atomizzatore separato. Danno più possibilità di regolazione, ma richiedono un po' di pratica.</p>
+
+    <h2 id="resistenze">Resistenze e ohm</h2>
+    <p>La resistenza scalda il liquido. Il valore in <strong>ohm</strong> indica come lavora: valori più alti, in genere sopra 1 ohm, sono adatti al tiro di guancia; valori più bassi al tiro di polmone.</p>
+    <p>Le resistenze si consumano e vanno cambiate. Il segnale tipico è un gusto bruciato o spento anche con il serbatoio pieno.</p>
+
+    <h2 id="liquidi">Liquidi: PG, VG e nicotina</h2>
+    <p>I liquidi hanno due basi: il <strong>glicole propilenico (PG)</strong>, che porta il gusto ed è più fluido, e la <strong>glicerina vegetale (VG)</strong>, più densa, che produce più vapore. Il rapporto è scritto in etichetta, per esempio 50/50 o 30/70.</p>
+    <p>Per il tiro di guancia si usano di solito liquidi più fluidi, per il tiro di polmone più densi.</p>
+    <p>I liquidi <strong>pronti</strong> si usano così come sono. Gli <strong>scomposti</strong> contengono aroma in una boccetta più grande, da completare con base neutra. La nicotina, se la usi, si aggiunge a parte e si acquista solo in negozio.</p>
+
+    <h2 id="cura">Manutenzione e batterie</h2>
+    <ul>
+      <li>Usa il caricatore o il cavo previsto dal produttore e non lasciare il dispositivo in carica senza controllo.</li>
+      <li>Trasporta le batterie sciolte in custodie apposite, mai a contatto con chiavi o monete.</li>
+      <li>Tieni dispositivi e liquidi lontani dalla portata di bambini e animali.</li>
+      <li>Le batterie esauste e i dispositivi a fine vita sono rifiuti elettronici: portali in negozio o all'isola ecologica.</li>
+    </ul>
+  </div>
+
+  <aside class="article__cta">
+    <h2 class="h3">Vuoi provare dal vivo?</h2>
+    <p>In tutti e tre i negozi puoi chiedere consiglio senza impegno.</p>
+    <a class="btn btn--ink" href="{{ url('/negozi/') }}">Trova il negozio</a>
+  </aside>
+</article>
+{% endblock %}
