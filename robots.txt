@@ -1,0 +1,3 @@
+# Anteprima: non indicizzare
+User-agent: *
+Disallow: /
